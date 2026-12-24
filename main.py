@@ -1,10 +1,19 @@
+"""Write the one-line cheeseburger recipe to /output/entry.txt."""
+
 import os
-LINE = 'Toast a soft bun, smash a salted patty thin till lacy, melt American cheese, add pickles, onion, ketchup and mustard, eat hot and dripping.'
-def main():
-    out = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
-    with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(out, 0o644)
-    print(LINE)
+
+ENTRY = (
+    "Smash 80 g beef lacy-thin on a hot griddle, salt, flip once, melt "
+    "American cheese, add pickles, onion, ketchup, mustard, toasted soft bun."
+)
+
+
+def main() -> None:
+    output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
+    with open(output, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
+
+
 if __name__ == "__main__":
     main()
